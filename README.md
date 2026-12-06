@@ -6,7 +6,7 @@ Built for the Homingo Hackathon, Track A3: *A personal staff for everyone*.
 
 Wealthy people have assistants who handle bills, appointments, forms and deadlines. Everyone else handles it alone, badly and late. Avenor is an AI agent that turns plain-language requests into prioritised tasks, conflict-free schedules and smart reminders, and it never acts without the user's approval.
 
-- **Demo video:** [add link here]
+- **Demo video:** [[add link here](https://drive.google.com/file/d/1_EWqfWGjf_YczMdId7HI-BQv9wpPe12Q/view?usp=sharing)]
 - **Pitch deck:** [[add link here](https://canva.link/ykv9gkdswcwh4fm)]
 
 ## What Avenor does
@@ -61,7 +61,7 @@ If one Gemini model is busy, retired or rate-limited, Avenor automatically tries
 You need Python 3.10 or newer and a Gemini API key from Google AI Studio.
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/avenor.git
+git clone https://github.com/Falakmuzaffar-AI12/avenor.git
 cd avenor
 python -m venv venv
 venv\Scripts\activate
