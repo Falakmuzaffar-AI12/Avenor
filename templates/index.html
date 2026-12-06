@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avenor | Your Personal Chief of Staff</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <div>
+        <h1>Avenor</h1>
+        <p>Personal chief of staff</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#today" class="nav-link active">Today</a>
+      <a href="#tasks" class="nav-link">Tasks</a>
+      <a href="#calendar" class="nav-link">Calendar</a>
+      <a href="#inbox" class="nav-link">Inbox</a>
+      <a href="#trust" class="nav-link">Trust</a>
+    </nav>
+
+    <div class="side-card">
+      <span class="side-label">Approvals</span>
+      <strong>Asks before it acts</strong>
+      <small>Nothing happens without your OK.</small>
+    </div>
+
+    <button id="reset-demo" class="side-btn">Reset demo data</button>
+  </aside>
+
+  <div class="content">
+    <div class="layout">
+
+      <section class="dashboard">
+
+        <div id="reminders" class="card reminders">
+          <div class="card-head">
+            <h3>Reminders from Avenor</h3>
+            <button id="read-reminders" class="btn ghost">Read aloud</button>
+          </div>
+          <ul id="reminder-list" class="reminder-list">
+            <li class="empty">No reminders right now.</li>
+          </ul>
+        </div>
+
+        <div id="today" class="hero">
+          <div class="card briefing">
+            <p class="eyebrow">Your personal briefing</p>
+            <h2 id="briefing-greeting">Good morning!</h2>
+            <p class="sub">Here's your day.</p>
+
+            <div class="stats">
+              <div class="stat">
+                <span id="stat-priority" class="stat-num">0</span>
+                <span class="stat-label">Priority tasks</span>
+              </div>
+              <div class="stat">
+                <span id="stat-meetings" class="stat-num">0</span>
+                <span class="stat-label">Upcoming meetings</span>
+              </div>
+              <div class="stat warn">
+                <span id="stat-conflicts" class="stat-num">0</span>
+                <span class="stat-label">Conflicts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card priority">
+            <p class="eyebrow light">Priority follow-up</p>
+            <h2 id="priority-title">Nothing urgent right now</h2>
+            <p id="priority-reason" class="priority-reason">Ask Avenor to rank your tasks and the top one will appear here, with the reason.</p>
+            <button id="priority-ask" class="btn warm">Why this one?</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Your attention is needed</h3>
+          <div class="attention-cols">
+            <div>
+              <span class="tag urgent">Urgent</span>
+              <ul id="urgent-list" class="plain-list"></ul>
+            </div>
+            <div>
+              <span class="tag upcoming">Upcoming</span>
+              <ul id="upcoming-list" class="plain-list"></ul>
+            </div>
+          </div>
+
+          <div id="conflict-banner" class="conflict-banner hidden"></div>
+
+          <div class="avenor-note">
+            <span class="note-label">A message from Avenor</span>
+            <p id="avenor-message">Loading your briefing...</p>
+            <button id="review-plan" class="btn primary">Review plan with Avenor</button>
+          </div>
+        </div>
+
+        <div id="tasks" class="card">
+          <div class="card-head">
+            <h3>Tasks and priority analysis</h3>
+            <button id="reprioritise" class="btn ghost">Re-prioritise</button>
+          </div>
+          <ul id="task-list" class="task-list"></ul>
+
+          <div class="add-task">
+            <input id="new-task-title" type="text" placeholder="Add a task">
+            <input id="new-task-due" type="datetime-local">
+            <input id="new-task-hours" type="number" min="0" step="0.5" placeholder="Hours">
+            <button id="add-task-btn" class="btn primary">Add</button>
+          </div>
+        </div>
+
+        <div id="calendar" class="card">
+          <div class="card-head">
+            <h3>Calendar</h3>
+            <div class="week-nav">
+              <button id="week-prev" class="icon-btn" aria-label="Previous month">&lsaquo;</button>
+              <span id="week-label" class="week-label"></span>
+              <button id="week-next" class="icon-btn" aria-label="Next month">&rsaquo;</button>
+              <button id="week-today" class="btn ghost">Today</button>
+            </div>
+          </div>
+          <div id="week-grid" class="week-grid"></div>
+        </div>
+
+        <div id="inbox" class="card">
+          <div class="card-head">
+            <h3>Inbox</h3>
+            <span class="pill">Simulated</span>
+          </div>
+          <ul id="inbox-list" class="inbox-list">
+            <li class="empty">Sample emails will appear here.</li>
+          </ul>
+        </div>
+
+        <div id="trust" class="card">
+          <div class="card-head" style="margin-bottom:0">
+            <h3>Trust and control</h3>
+            <button id="trust-toggle" class="icon-btn" aria-label="Show or hide trust and control" aria-expanded="false">+</button>
+          </div>
+
+          <div id="trust-body" style="display:none; margin-top:16px">
+            <div class="trust-grid">
+              <div>
+                <span class="tag ok">Does on its own</span>
+                <ul class="plain-list">
+                  <li>Reads your tasks and calendar</li>
+                  <li>Ranks priorities and explains why</li>
+                  <li>Checks for conflicts</li>
+                </ul>
+              </div>
+              <div>
+                <span class="tag ask">Always asks first</span>
+                <ul class="plain-list">
+                  <li>Adding or changing calendar events</li>
+                  <li>Deleting anything</li>
+                  <li>Sending emails or messages</li>
+                </ul>
+              </div>
+              <div>
+                <span class="tag never">Never without you</span>
+                <ul class="plain-list">
+                  <li>Paying or spending money</li>
+                  <li>Booking flights or services</li>
+                  <li>Sharing your private data</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4 class="log-title">Activity log</h4>
+            <ul id="activity-log" class="activity-log">
+              <li class="empty">No actions yet.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="chat card">
+        <div class="card-head">
+          <h3>Talk to Avenor</h3>
+          <div class="head-right">
+            <span class="pill live">Online</span>
+            <button id="chat-minimise" class="icon-btn" aria-label="Minimise chat">&minus;</button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="msg avenor">
+            <p>Hi, I'm Avenor. Tell me what's on your plate and I'll organise it, prioritise it, and prepare a plan for your approval.</p>
+          </div>
+        </div>
+
+        <div class="chips">
+          <button class="chip" data-prompt="Organise my week">Organise my week</button>
+          <button class="chip" data-prompt="What should I do first today, and why?">What first?</button>
+          <button class="chip" data-prompt="Check my calendar for conflicts and suggest a fix">Fix conflicts</button>
+        </div>
+
+        <div class="chat-input-row">
+          <input id="chat-input" type="text" placeholder="e.g. I have an exam next Wednesday">
+          <button id="chat-send" class="btn primary">Send</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+</div>
+
+<button id="chat-launcher" class="chat-launcher hidden">Ask Avenor</button>
+
+<script>
+(function () {
+  var layout = document.querySelector('.layout');
+  var launcher = document.getElementById('chat-launcher');
+
+  function setChat(open) {
+    layout.classList.toggle('chat-collapsed', !open);
+    launcher.classList.toggle('hidden', open);
+  }
+
+  document.getElementById('chat-minimise').onclick = function () { setChat(false); };
+  launcher.onclick = function () { setChat(true); };
+  window.setChat = setChat;
+
+  var trustBody = document.getElementById('trust-body');
+  var trustBtn = document.getElementById('trust-toggle');
+  trustBtn.onclick = function () {
+    var open = trustBody.style.display === 'none';
+    trustBody.style.display = open ? 'block' : 'none';
+    trustBtn.textContent = open ? '\u2212' : '+';
+    trustBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#trust' && trustBody.style.display === 'none') trustBtn.click();
+  });
+})();
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='daydetail.js') }}"></script>
+</body>
+</html>
