@@ -7,7 +7,7 @@ Built for the Homingo Hackathon, Track A3: *A personal staff for everyone*.
 Wealthy people have assistants who handle bills, appointments, forms and deadlines. Everyone else handles it alone, badly and late. Avenor is an AI agent that turns plain-language requests into prioritised tasks, conflict-free schedules and smart reminders, and it never acts without the user's approval.
 
 - **Demo video:** [add link here]
-- **Pitch deck:** [add link here]
+- **Pitch deck:** [[add link here](https://canva.link/ykv9gkdswcwh4fm)]
 
 ## What Avenor does
 
